@@ -1,0 +1,33 @@
+name: OmniScrobbler catalogue generation
+on:
+  push:
+    branches: [validate-omniscrobbler]
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: add-omniscrobbler
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate and validate catalogue
+        run: |
+          test "$(git rev-parse HEAD)" = "ee02520ab4355e51504f083295f1a007c59c7740"
+          node scripts/build.mjs
+          node scripts/build.mjs --check
+          node --input-type=module -e 'import fs from "node:fs"; const c=JSON.parse(fs.readFileSync("docs/data/catalog.json","utf8")); const matches=c.tools.filter(x=>x.name==="OmniScrobbler"); if(matches.length!==1 || matches[0].url!=="https://github.com/smresponsibilities/omniscrobbler") process.exit(1); console.log(JSON.stringify(matches[0]));'
+      - name: Commit generated outputs only
+        run: |
+          git add docs/data/catalog.json docs/js/icons.js
+          git diff --cached --stat
+          git diff --cached --name-only | grep -Fx docs/data/catalog.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate Awesome Tools catalogue for OmniScrobbler"
+          node scripts/build.mjs --check
+          git push origin HEAD:refs/heads/add-omniscrobbler
