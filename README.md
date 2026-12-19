@@ -1427,7 +1427,7 @@ Labels are applied conservatively. Where a tool's free access is ambiguous, the 
 - [CyberChef](https://github.com/gchq/CyberChef) — "Swiss army knife" for encoding, hashing, compressing, extracting and transforming data in the browser. **Open source · runs locally when self-hosted.**
 
 ### Calculators, converters and date/time utilities
-<!-- verified: 2026-10-16 -->
+<!-- verified: 2026-12-19 -->
 
 - [timeanddate](https://www.timeanddate.com/) — Time zones, meeting planners, countdowns, calendars and sunrise/sunset data. **Free · ad-supported, premium developer API paid.**
 - [RapidTables](https://www.rapidtables.com/) — Unit converters, percentage and scientific calculators, and reference tables. **Free · ad-supported.**
@@ -1438,6 +1438,8 @@ Labels are applied conservatively. Where a tool's free access is ambiguous, the 
 - [Chinese Calendar Explorer](https://chinesefortunetools.com/chinese-calendar/) — Looks up the Chinese lunar date, zodiac and solar term for any Gregorian date from 1900 to 2100. **Free · no account required.**
 - [OwnerFreeTools Acquisition Payback Calculator](https://ownerfreetools.onrender.com/) — Estimates business-acquisition payback after accounting for the cost of replacing the owner's work and a profit-downside scenario. **Free · client-side calculator, no account · the separate full toolkit is paid.**
 - [Size on Me](https://sizechart2.com/size-charts/) — Converts a size label or body measurements into regional clothing-size equivalents with the matched chart row and an explanation. **Free · no account · matches the site's reference charts; individual garment cuts can differ.**
+
+- [Flight Sun Tracker](https://flight-sun-tracker-shivam-mahajans-projects.vercel.app) — Models great-circle flight routes and solar position to estimate which window-seat side receives direct sunlight, using client-side calculations. **Free · Open source · MIT; results are estimates, not operational flight or weather guidance.**
 
 ### Developer web utilities
 <!-- verified: 2026-10-16 -->
