@@ -236,6 +236,7 @@ export const BRAND_TOOLS = {
  * Matched against (in order) tool name, subcategory name, description.
  */
 export const KEYWORD_RULES = [
+  [/flight sun tracker/ , "calculator"],
   // Security & privacy
   [/password|passphrase|\bvault\b/, "key-round"],
   [/\b2fa\b|two-factor|mfa\b|\botp\b/, "fingerprint"],
